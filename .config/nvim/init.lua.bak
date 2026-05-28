@@ -1,0 +1,387 @@
+-- =====================================================================
+-- NEOVIM CONFIG — HYPRLAND GLASS EDITION
+-- Cleaned + Fixed Version
+-- Theme: TokyoNight + Cyan/Green Accents
+-- Extras: Snacks.nvim UI
+-- =====================================================================
+
+-- ─────────────────────────────────────────────────────────────────────
+-- 1. CORE SETTINGS
+-- ─────────────────────────────────────────────────────────────────────
+
+local opt = vim.opt
+
+opt.termguicolors = true
+opt.number = true
+opt.relativenumber = true
+opt.mouse = "a"
+opt.clipboard = "unnamedplus"
+
+opt.cursorline = true
+opt.signcolumn = "yes"
+
+opt.cmdheight = 1
+opt.showmode = false
+
+opt.pumblend = 10
+opt.winblend = 10
+
+opt.splitbelow = true
+opt.splitright = true
+
+opt.updatetime = 250
+opt.timeoutlen = 400
+
+opt.scrolloff = 8
+opt.sidescrolloff = 8
+
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+-- ─────────────────────────────────────────────────────────────────────
+-- 2. LAZY.NVIM BOOTSTRAP
+-- ─────────────────────────────────────────────────────────────────────
+
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+
+if not vim.uv.fs_stat(lazypath) then
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "https://github.com/folke/lazy.nvim.git",
+    "--branch=stable",
+    lazypath,
+  })
+end
+
+vim.opt.rtp:prepend(lazypath)
+
+-- ─────────────────────────────────────────────────────────────────────
+-- 3. PLUGINS CONFIGURATION
+-- ─────────────────────────────────────────────────────────────────────
+
+require("lazy").setup({
+
+  -- ================================================================
+  -- TOKYONIGHT
+  -- ================================================================
+  {
+    "folke/tokyonight.nvim",
+    priority = 1000,
+    lazy = false,
+    config = function()
+      require("tokyonight").setup({
+        style = "night",
+        transparent = true,
+        styles = {
+          sidebars = "transparent",
+          floats = "transparent",
+        },
+        on_colors = function(colors)
+          colors.blue = "#00E2C7"
+          colors.cyan = "#00F0FF"
+          colors.green = "#00FF99"
+          colors.magenta = "#00F0FF"
+          colors.border = "#00E2C7"
+        end,
+        on_highlights = function(hl, c)
+          hl.FloatBorder = { fg = "#00E2C7", bg = "NONE" }
+          hl.CursorLine = { bg = "#1a1b26" }
+          hl.TelescopeBorder = { fg = "#00E2C7", bg = "NONE" }
+          hl.TelescopeTitle = { fg = "#00FF99", bold = true }
+        end,
+      })
+      vim.cmd.colorscheme("tokyonight")
+    end,
+  },
+
+  -- ================================================================
+  -- SNACKS.NVIM
+  -- ================================================================
+  {
+    "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
+    opts = {
+      bigfile = { enabled = true },
+      dashboard = {
+        enabled = true,
+        preset = {
+          header = [[
+██╗  ██╗██╗   ██╗██████╗ ██████╗ 
+██║  ██║╚██╗ ██╔╝██╔══██╗██╔══██╗
+███████║ ╚████╔╝ ██████╔╝██████╔╝
+██╔══██║  ╚██╔╝  ██╔═══╝ ██╔══██╗
+██║  ██║   ██║   ██║     ██║  ██║
+╚═╝  ╚═╝   ╚═╝   ╚═╝     ╚═╝  ╚═╝
+          ]],
+        },
+      },
+      notifier = { enabled = true, timeout = 3000 },
+      input = { enabled = true },
+      picker = {
+        enabled = true,
+        ui_select = true,
+        win = {
+          input = { border = "rounded" },
+          list = { border = "rounded" },
+          preview = { border = "rounded" },
+        },
+      },
+      indent = { enabled = true },
+      scope = { enabled = true },
+      statuscolumn = { enabled = true },
+    },
+  },
+
+  -- ================================================================
+  -- AUTOPAIRS
+  -- ================================================================
+  {
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    config = function()
+      require("nvim-autopairs").setup({
+        check_ts = true,
+      })
+    end,
+  },
+
+  -- ================================================================
+  -- LUALINE
+  -- ================================================================
+  {
+    "nvim-lualine/lualine.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+      local hypr_cyan = "#00E2C7"
+      local hypr_green = "#00FF99"
+      local theme = {
+        normal = {
+          a = { fg = "#1a1a24", bg = hypr_cyan, gui = "bold" },
+          b = { fg = hypr_cyan, bg = "NONE" },
+          c = { fg = "#a9b1d6", bg = "NONE" },
+        },
+        insert = {
+          a = { fg = "#1a1a24", bg = hypr_green, gui = "bold" },
+        },
+        visual = {
+          a = { fg = "#1a1a24", bg = "#7dcfff", gui = "bold" },
+        },
+        replace = {
+          a = { fg = "#1a1a24", bg = "#ff007c", gui = "bold" },
+        },
+        inactive = {
+          a = { fg = "#a9b1d6", bg = "NONE" },
+          b = { fg = "#a9b1d6", bg = "NONE" },
+          c = { fg = "#a9b1d6", bg = "NONE" },
+        },
+      }
+
+      require("lualine").setup({
+        options = {
+          theme = theme,
+          globalstatus = true,
+          component_separators = { left = "", right = "" },
+          section_separators = { left = "", right = "" },
+        },
+        sections = {
+          lualine_a = { { "mode", icon = "" } },
+          lualine_b = { "branch", "diff", "diagnostics" },
+          lualine_c = { { "filename", path = 1 } },
+          lualine_x = { "encoding", "fileformat", "filetype" },
+          lualine_y = { "progress" },
+          lualine_z = { "location" },
+        },
+      })
+    end,
+  },
+
+  -- ================================================================
+  -- TREESITTER
+  -- ================================================================
+  {
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter.configs").setup({
+        ensure_installed = {
+          "lua", "vim", "vimdoc", "query", "bash",
+          "c", "cpp", "java", "python", "javascript",
+          "typescript", "json",
+        },
+        highlight = { enable = true },
+        indent = { enable = true },
+      })
+    end,
+  },
+
+  -- ================================================================
+  -- TELESCOPE
+  -- ================================================================
+  {
+    "nvim-telescope/telescope.nvim",
+    tag = "0.1.8",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    config = function()
+      require("telescope").setup({
+        defaults = {
+          winblend = 10,
+          borderchars = {
+            prompt = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" },
+            results = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" },
+            preview = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" },
+          },
+          layout_config = { prompt_position = "top" },
+          sorting_strategy = "ascending",
+        },
+      })
+    end,
+  },
+
+  -- ================================================================
+  -- LSP CONFIG
+  -- ================================================================
+  { "neovim/nvim-lspconfig" },
+
+  -- ================================================================
+  -- MASON (Moved safely inside the plugin array)
+  -- ================================================================
+  {
+    "williamboman/mason.nvim",
+    config = function()
+      require("mason").setup()
+    end,
+  },
+  {
+    "williamboman/mason-lspconfig.nvim",
+    dependencies = {
+      "williamboman/mason.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    config = function()
+      require("mason-lspconfig").setup({
+        ensure_installed = { "lua_ls", "pyright", "jdtls" },
+      })
+    end,
+  },
+
+  -- ================================================================
+  -- AUTOCOMPLETE
+  -- ================================================================
+  {
+    "hrsh7th/nvim-cmp",
+    dependencies = {
+      "hrsh7th/cmp-nvim-lsp",
+      "L3MON4D3/LuaSnip",
+    },
+    config = function()
+      local cmp = require("cmp")
+      cmp.setup({
+        snippet = {
+          expand = function(args)
+            require("luasnip").lsp_expand(args.body)
+          end,
+        },
+        window = {
+          completion = cmp.config.window.bordered({ border = "rounded" }),
+          documentation = cmp.config.window.bordered({ border = "rounded" }),
+        },
+        mapping = cmp.mapping.preset.insert({
+          ["<C-b>"] = cmp.mapping.scroll_docs(-4),
+          ["<C-f>"] = cmp.mapping.scroll_docs(4),
+          ["<C-Space>"] = cmp.mapping.complete(),
+          ["<CR>"] = cmp.mapping.confirm({ select = true }),
+        }),
+        sources = cmp.config.sources({
+          { name = "nvim_lsp" },
+        }),
+      })
+
+      -- Autopairs integration setup safely here after cmp loads
+      local cmp_autopairs = require("nvim-autopairs.completion.cmp")
+      cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())
+    end,
+  },
+
+}, {
+  -- This is the Lazy options block setup (Correctly isolated)
+  rocks = {
+    enabled = false,
+    hererocks = false,
+  },
+})
+
+-- ─────────────────────────────────────────────────────────────────────
+-- 4. GLOBAL FLOATING WINDOW STYLE
+-- ─────────────────────────────────────────────────────────────────────
+
+vim.diagnostic.config({
+  float = { border = "rounded" },
+})
+
+vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
+  vim.lsp.handlers.hover, { border = "rounded" }
+)
+
+vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
+  vim.lsp.handlers.signature_help, { border = "rounded" }
+)
+
+-- ─────────────────────────────────────────────────────────────────────
+-- 5. LSP CONFIGURATION
+-- ─────────────────────────────────────────────────────────────────────
+
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
+local lspconfig = require("lspconfig")
+
+lspconfig.lua_ls.setup({ capabilities = capabilities })
+lspconfig.pyright.setup({ capabilities = capabilities })
+lspconfig.jdtls.setup({ capabilities = capabilities })
+
+-- ─────────────────────────────────────────────────────────────────────
+-- 6. KEYMAPS
+-- ─────────────────────────────────────────────────────────────────────
+
+local builtin = require("telescope.builtin")
+
+vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find Files" })
+vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Live Grep" })
+vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
+vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Help Tags" })
+
+-- ================================================================
+-- JAVA RUNNER
+-- ================================================================
+
+local function run_java()
+  local file = vim.fn.expand("%:p")
+  local dir = vim.fn.expand("%:p:h")
+  local classname = vim.fn.expand("%:t:r")
+
+  vim.cmd("write")
+  vim.cmd("botright split")
+  vim.cmd("resize 12")
+  vim.cmd("terminal")
+
+  local cmd = string.format(
+    "cd %s && javac %s && java %s",
+    dir,
+    vim.fn.expand("%:t"),
+    classname
+  )
+
+  vim.fn.chansend(vim.b.terminal_job_id, cmd .. "\n")
+  vim.cmd("startinsert")
+end
+
+vim.keymap.set("n", "<F5>", run_java, { desc = "Run Java" })
+
+-- ─────────────────────────────────────────────────────────────────────
+-- 7. BETTER TERMINAL TRANSPARENCY
+-- ─────────────────────────────────────────────────────────────────────
+
+vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "SignColumn", { bg = "NONE" })

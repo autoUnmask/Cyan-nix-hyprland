@@ -1,0 +1,118 @@
+# waybar/style.nix
+{ }:
+
+''
+  * {
+      border: none;
+      border-radius: 0;
+      font-family: "JetBrainsMono Nerd Font", sans-serif;
+      font-size: 14px;
+      min-height: 0;
+      transition-property: background-color, box-shadow, border-color;
+      transition-duration: 180ms;
+  }
+
+  window#waybar {
+      background: rgba(17, 17, 27, 0.55);
+      color: #cdd6f4;
+      border-radius: 16px;
+      border: 1px solid rgba(137, 180, 250, 0.15);
+      box-shadow:
+          0 0 10px rgba(0, 255, 170, 0.08),
+          0 0 30px rgba(0, 255, 170, 0.04);
+  }
+
+  .modules-left,
+  .modules-center,
+  .modules-right {
+      margin: 4px 8px;
+  }
+
+  #workspaces {
+      background: rgba(30, 30, 46, 0.45);
+      margin: 4px;
+      padding: 4px 8px;
+      border-radius: 14px;
+  }
+
+  #workspaces button {
+      color: #7f849c;
+      padding: 0 8px;
+      margin: 0 3px;
+      border-radius: 10px;
+      transition: all 180ms ease;
+  }
+
+  #workspaces button:hover {
+      color: #cdd6f4;
+      background: rgba(137, 180, 250, 0.12);
+      box-shadow:
+          0 0 8px rgba(137, 180, 250, 0.25),
+          inset 0 0 4px rgba(137, 180, 250, 0.15);
+  }
+
+  #workspaces button.active {
+      color: #11111b;
+      background: linear-gradient(
+          135deg,
+          rgba(51, 204, 238, 0.95),
+          rgba(0, 255, 153, 0.95)
+      );
+      box-shadow:
+          0 0 12px rgba(0, 255, 170, 0.5),
+          0 0 24px rgba(0, 255, 170, 0.25);
+  }
+
+  #clock,
+  #cpu,
+  #memory,
+  #network,
+  #pulseaudio,
+  #battery,
+  #tray,
+  #window {
+      background: rgba(30, 30, 46, 0.45);
+      margin: 4px 3px;
+      padding: 6px 12px;
+      border-radius: 14px;
+      color: #cdd6f4;
+  }
+
+  #clock:hover,
+  #cpu:hover,
+  #memory:hover,
+  #network:hover,
+  #pulseaudio:hover,
+  #battery:hover,
+  #tray:hover,
+  #window:hover {
+      background: rgba(49, 50, 68, 0.65);
+      box-shadow:
+          0 0 10px rgba(0, 255, 170, 0.15),
+          0 0 20px rgba(0, 255, 170, 0.08);
+  }
+
+  #clock {
+      font-weight: bold;
+      color: #89dceb;
+  }
+
+  #battery.warning {
+      color: #f9e2af;
+  }
+
+  #battery.critical {
+      color: #f38ba8;
+      box-shadow: 0 0 10px rgba(243, 139, 168, 0.35);
+  }
+
+  tooltip {
+      background: rgba(17, 17, 27, 0.92);
+      border-radius: 12px;
+      border: 1px solid rgba(137, 180, 250, 0.2);
+  }
+
+  tooltip label {
+      color: #cdd6f4;
+  }
+''

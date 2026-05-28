@@ -1,0 +1,97 @@
+/* rofi/theme.rasi */
+
+* {
+    /* Variables matched to your Waybar glassmorphism */
+    bg-base:      rgba(17, 17, 27, 0.55);
+    bg-alt:       rgba(30, 30, 46, 0.45);
+    fg:           #cdd6f4;
+    fg-alt:       #7f849c;
+    accent:       #89dceb;
+    selected:     rgba(0, 255, 170, 0.5);
+
+    /* Global defaults */
+    background-color: transparent;
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+window {
+    background-color: @bg-base;
+    border:           2px solid;
+    border-color:     rgba(0, 255, 170, 0.25); /* Cyan/green glass outline */
+    border-radius:    16px;
+    padding:          20px;
+    width:            600px;
+}
+mainbox {
+    spacing: 16px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius: 14px;
+    padding: 12px;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled: true;
+    text-color: @accent;
+    background-color: inherit;
+    padding: 0px 8px 0px 0px;
+}
+
+entry {
+    background-color: inherit;
+    text-color: @fg;
+    placeholder: "Search...";
+    placeholder-color: @fg-alt;
+}
+
+message {
+    background-color: transparent;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    spacing: 8px;
+    scrollbar: false;
+    dynamic: true;
+    background-color: transparent;
+}
+
+element {
+    background-color: @bg-alt;
+    text-color: @fg;
+    border-radius: 12px;
+    padding: 10px;
+    spacing: 10px;
+}
+
+element normal.normal {
+    background-color: @bg-alt;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: rgba(51, 204, 238, 0.16);
+    text-color:       @fg;
+    border:           2px solid;
+    border-color:     @selected;
+    border-radius:    12px;
+}
+element selected.active {
+    background-color: rgba(0, 255, 170, 0.14);
+    text-color: @fg;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
